@@ -1,0 +1,45 @@
+{
+  "about": "Presets for the effects, as the unit has them for its sounds: synth, drum and master, the unit's own effects and other packs'. Shift and T3: the presets of each effect stand in ochre beside it; the second knob loads them, T1 renames, T4 deletes. T3 held for two seconds saves.",
+  "name": "fx presets",
+  "version": 2,
+  "interface": 1,
+  "build": "build_fx_presets",
+  "sources": [
+    "examples/fx-presets/fx_presets.cpp",
+    "examples/fx-presets/fx_presets.s",
+    "examples/fx-presets/fx_presets_card.s",
+    "examples/fx-presets/fx_presets_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [
+    "op1f_fx_presets_join"
+  ],
+  "pictures": [],
+  "card": {
+    "level": 8,
+    "frame": "fx_presets_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "fx_presets_input",
+    "folders": [
+      {
+        "name": "fx-presets",
+        "place": "fx-presets",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "memory",
+        "name": "fx-presets",
+        "bytes": 4160,
+        "align": 32
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

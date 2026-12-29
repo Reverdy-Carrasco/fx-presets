@@ -1,0 +1,18 @@
+{
+  "about": "The example of the guide for pack authors: an effect whose mode is kept in its presets by the pack fx presets. The sound goes through unchanged.",
+  "name": "ripple",
+  "version": 1,
+  "interface": 1,
+  "build": "build_ripple",
+  "sources": ["examples/ripple/ripple.cpp", "examples/ripple/ripple_card.s"],
+  "works_with": [], "serves": [], "exports": [], "pictures": [],
+  "card": {
+    "level": 8, "frame": "ripple_frame", "pick": null, "pictures": false, "input": null, "folders": [],
+    "asks": [
+      {"kind": "effect", "name": "ripple", "rides": "punch", "mono": false, "tails": false, "cycles": 1000,
+       "state_bytes": 0, "state_align": 4, "process": "ripple_process", "reset": null, "shown": null, "wagons": false,
+       "params": [{"name": "rate", "low": 0, "high": 100, "start": 50}, {"name": "mix", "low": 0, "high": 100, "start": 30}]}
+    ]
+  },
+  "marks": [], "named": true, "sum": true, "path": null
+}

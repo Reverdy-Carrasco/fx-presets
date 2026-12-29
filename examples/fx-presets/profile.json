@@ -1,0 +1,94 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-fx-presets",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The five places where the pack `fx presets` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "tools/table_build.py writes fx_presets_table.s from it."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x8c0d6312",
+   "length": 8,
+   "sum": "0xd448de86",
+   "group": "fx presets",
+   "name": "In the opening of a synth sound's list of effects: the call of the browser, with the move before it and the stack given back behind it."
+  },
+  {
+   "address": "0x8c0b7596",
+   "length": 8,
+   "sum": "0x6e3d4146",
+   "group": "fx presets",
+   "name": "In the opening of a drum sound's list of effects: the same call."
+  },
+  {
+   "address": "0x8c0ba740",
+   "length": 8,
+   "sum": "0xae176197",
+   "group": "fx presets",
+   "name": "In the opening of the master's list of effects: the instruction before the call of the browser."
+  },
+  {
+   "address": "0x8c0bfb08",
+   "length": 8,
+   "sum": "0xb139758d",
+   "group": "fx presets",
+   "name": "The entry of the browser's function for a name typed."
+  },
+  {
+   "address": "0x8fc63e1c",
+   "length": 8,
+   "sum": "0xdc028e21",
+   "group": "fx presets",
+   "name": "At the end of the save popup's draw: the call that draws its picture, with the load before it and the stack given back behind it."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "examples/fx-presets/fx_presets_table.s",
+   "part": "fx presets",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x8c0d6312",
+     "form": "call",
+     "target": "fx_presets_open_place",
+     "does": "Opens the browser on our rows, which are the unit's with the presets behind them."
+    },
+    {
+     "address": "0x8c0b7596",
+     "form": "call",
+     "target": "fx_presets_open_place",
+     "does": "The same for a drum sound."
+    },
+    {
+     "address": "0x8c0ba740",
+     "form": "call",
+     "target": "fx_presets_open_master_place",
+     "does": "The same for the master; the firmware's own call is passed over."
+    },
+    {
+     "address": "0x8c0bfb08",
+     "form": "jump",
+     "target": "fx_presets_name",
+     "room": "fx_presets_name_room",
+     "copies": 8,
+     "does": "A preset of an effect is renamed among ours; anything else goes on through the room."
+    },
+    {
+     "address": "0x8fc63e1c",
+     "form": "call",
+     "target": "fx_presets_draw_place",
+     "does": "Draws the same picture; while the popup is ours, with the badge of the unit's FX OFF notice."
+    }
+   ]
+  }
+ ]
+}
